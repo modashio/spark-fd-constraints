@@ -372,6 +372,9 @@ Functional dependencies let Spark skip shuffles whenever an existing partitionin
 
 The speedup depends on how much data the skipped shuffle would have moved: queries with heavy multi-level aggregations gain substantially, whereas queries with small post-filter shuffles stay flat. A practical next step is deriving functional dependencies automatically from existing primary and unique key constraints, which already cover five of the six reporting queries and all three derived queries that speed up. Broader directions include extending coverage to additional operators, incorporating table statistics when choosing among valid partitionings, and measuring how often multi-level key transitions arise in production workloads.
 
+\section*{Acknowledgments}
+I thank Zamil Majdy for being a thoughtful discussion partner, challenging the ideas, and helping strengthen the proposal and direction of this initiative.
+
 \begin{thebibliography}{99}\footnotesize\raggedright\setlength{\itemsep}{1pt}
 \bibitem{spip} A.~Chalifah. SPIP: Functional-dependency-constraints-aware query planning. \href{https://issues.apache.org/jira/browse/SPARK-62827}{SPARK-62827}, \href{https://docs.google.com/document/d/1Bb7sPM-d5kxWZB5j3Ucj9VUD51F7F7Ga}{document}, \href{https://github.com/apache/spark/pull/61680}{apache/spark\#61680}.
 \bibitem{icefd} Iceberg proposal: Column dependency constraints. \href{https://docs.google.com/document/d/1EGqw4yYJyiwqm_XXxUUuaeya9QxpGOJd/edit}{Document}.
